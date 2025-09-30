@@ -1,5 +1,4 @@
 import java.util.*;
-
 class Product {
     private String name;
     private double price;
@@ -30,7 +29,7 @@ abstract class Discount {
 
 class FestiveDiscount extends Discount {
     public double applyDiscount(double total, List<Product> products) {
-        return total * 0.90;
+        return total * 0.90; 
     }
 }
 
@@ -43,7 +42,7 @@ class BulkDiscount extends Discount {
                 break;
             }
         }
-        return isBulk ? total * 0.80 : total;
+        return isBulk ? total * 0.80 : total; 
     }
 }
 
@@ -57,7 +56,7 @@ class CardPayment implements Payment {
     }
 }
 
-public class Main {
+public class ShoppingCart {
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
         List<Product> cart = new ArrayList<>();
@@ -67,5 +66,31 @@ public class Main {
         for (int i = 0; i < n; i++) {
             String[] input = sc.nextLine().split(" ");
             String name = input[0];
-            double price = Double.parseDouble(input[1]()
+            double price = Double.parseDouble(input[1]);
+            int qty = Integer.parseInt(input[2]);
 
+            Product p = new Product(name, price, qty);
+            cart.add(p);
+        }
+
+        String discountType = sc.nextLine();
+
+        double total = 0;
+        for (Product p : cart) {
+            p.display();
+            total += p.getTotalPrice();
+        }
+
+        Discount discount;
+        if (discountType.equalsIgnoreCase("festive")) {
+            discount = new FestiveDiscount();
+        } else {
+            discount = new BulkDiscount();
+        }
+
+        double discountedTotal = discount.applyDiscount(total, cart);
+
+        Payment payment = new CardPayment();
+        payment.pay(discountedTotal);
+    }
+}
