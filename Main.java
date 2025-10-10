@@ -92,5 +92,6 @@ public class ShoppingCart {
 
         Payment payment = new CardPayment();
         payment.pay(discountedTotal);
+        sc.close();
     }
 }
